@@ -1,0 +1,6 @@
+subject_code,subject_name,max_marks,pass_marks,credits
+SUB101,Mathematics,100,40,4
+SUB102,Computer Science,100,40,4
+SUB103,Physics,100,40,4
+SUB104,Chemistry,100,40,4
+SUB105,English,100,40,4

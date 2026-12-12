@@ -1,0 +1,21 @@
+student_id,full_name,section,gender,email
+STU001,Aarav Sharma,XII-A,Male,aarav.sharma@pratibhaniketan.edu.in
+STU002,Ananya Iyer,XII-A,Female,ananya.iyer@pratibhaniketan.edu.in
+STU003,Rohan Verma,XII-A,Male,rohan.verma@pratibhaniketan.edu.in
+STU004,Priya Nair,XII-A,Female,priya.nair@pratibhaniketan.edu.in
+STU005,Kabir Mehta,XII-A,Male,kabir.mehta@pratibhaniketan.edu.in
+STU006,Sneha Kulkarni,XII-A,Female,sneha.kulkarni@pratibhaniketan.edu.in
+STU007,Diya Patel,XII-A,Female,diya.patel@pratibhaniketan.edu.in
+STU008,Vikramaditya Rao,XII-A,Male,vikram.rao@pratibhaniketan.edu.in
+STU009,Meera Joshi,XII-A,Female,meera.joshi@pratibhaniketan.edu.in
+STU010,Arjun Malhotra,XII-A,Male,arjun.malhotra@pratibhaniketan.edu.in
+STU011,Ishita Banerjee,XII-B,Female,ishita.banerjee@pratibhaniketan.edu.in
+STU012,Siddharth Gupta,XII-B,Male,siddharth.gupta@pratibhaniketan.edu.in
+STU013,Tanvi Deshmukh,XII-B,Female,tanvi.deshmukh@pratibhaniketan.edu.in
+STU014,Aditya Tiwari,XII-B,Male,aditya.tiwari@pratibhaniketan.edu.in
+STU015,Neha Chawla,XII-B,Female,neha.chawla@pratibhaniketan.edu.in
+STU016,Karanjit Singh,XII-B,Male,karanjit.singh@pratibhaniketan.edu.in
+STU017,Riya Sen,XII-B,Female,riya.sen@pratibhaniketan.edu.in
+STU018,Devansh Mishra,XII-B,Male,devansh.mishra@pratibhaniketan.edu.in
+STU019,Pooja Reddy,XII-B,Female,pooja.reddy@pratibhaniketan.edu.in
+STU020,Harshvardhan Joshi,XII-B,Male,harsh.joshi@pratibhaniketan.edu.in

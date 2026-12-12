@@ -1,0 +1,21 @@
+student_id,full_name,section,gender,email,total_marks,max_total_marks,average_marks,absent_subjects,failed_subjects,result_status,overall_grade,classes_held,classes_attended,attendance_pct,attendance_status,Chemistry Marks,Computer Science Marks,English Marks,Mathematics Marks,Physics Marks,class_rank,dense_class_rank,pass_dense_rank
+STU001,Aarav Sharma,XII-A,Male,aarav.sharma@pratibhaniketan.edu.in,465.0,500,93.0,0,0,PASS,A+,200,192,96.0,ELIGIBLE,90.0,96.0,92.0,95.0,92.0,1,1,1
+STU007,Diya Patel,XII-A,Female,diya.patel@pratibhaniketan.edu.in,465.0,500,93.0,0,0,PASS,A+,200,191,95.5,ELIGIBLE,91.0,95.0,92.0,94.0,93.0,1,1,1
+STU004,Priya Nair,XII-A,Female,priya.nair@pratibhaniketan.edu.in,450.0,500,90.0,0,0,PASS,A+,200,188,94.0,ELIGIBLE,88.0,94.0,88.0,91.0,89.0,3,2,2
+STU013,Tanvi Deshmukh,XII-B,Female,tanvi.deshmukh@pratibhaniketan.edu.in,450.0,500,90.0,0,0,PASS,A+,200,187,93.5,ELIGIBLE,86.0,90.0,94.0,92.0,88.0,3,2,2
+STU002,Ananya Iyer,XII-A,Female,ananya.iyer@pratibhaniketan.edu.in,440.0,500,88.0,0,0,PASS,A,200,185,92.5,ELIGIBLE,86.0,91.0,91.0,88.0,84.0,5,3,3
+STU011,Ishita Banerjee,XII-B,Female,ishita.banerjee@pratibhaniketan.edu.in,440.0,500,88.0,0,0,PASS,A,200,182,91.0,ELIGIBLE,85.0,92.0,87.0,89.0,87.0,5,3,3
+STU006,Sneha Kulkarni,XII-A,Female,sneha.kulkarni@pratibhaniketan.edu.in,420.0,500,84.0,0,0,PASS,A,200,178,89.0,ELIGIBLE,82.0,86.0,88.0,84.0,80.0,7,4,4
+STU010,Arjun Malhotra,XII-A,Male,arjun.malhotra@pratibhaniketan.edu.in,420.0,500,84.0,0,0,PASS,A,200,139,69.5,LOW_ATTENDANCE,81.0,89.0,82.0,86.0,82.0,7,4,4
+STU017,Riya Sen,XII-B,Female,riya.sen@pratibhaniketan.edu.in,405.0,500,81.0,0,0,PASS,A,200,176,88.0,ELIGIBLE,77.0,85.0,83.0,81.0,79.0,9,5,5
+STU003,Rohan Verma,XII-A,Male,rohan.verma@pratibhaniketan.edu.in,390.0,500,78.0,0,0,PASS,B+,200,144,72.0,LOW_ATTENDANCE,72.0,82.0,83.0,78.0,75.0,10,6,6
+STU015,Neha Chawla,XII-B,Female,neha.chawla@pratibhaniketan.edu.in,385.0,500,77.0,0,0,PASS,B+,200,172,86.0,ELIGIBLE,76.0,81.0,77.0,77.0,74.0,11,7,7
+STU009,Meera Joshi,XII-A,Female,meera.joshi@pratibhaniketan.edu.in,375.0,500,75.0,0,0,PASS,B+,200,166,83.0,ELIGIBLE,69.0,79.0,82.0,74.0,71.0,12,8,8
+STU019,Pooja Reddy,XII-B,Female,pooja.reddy@pratibhaniketan.edu.in,369.0,500,73.8,0,0,PASS,B+,200,169,84.5,ELIGIBLE,70.0,75.0,76.0,71.0,77.0,13,9,9
+STU018,Devansh Mishra,XII-B,Male,devansh.mishra@pratibhaniketan.edu.in,366.0,500,73.2,0,0,PASS,B+,200,160,80.0,ELIGIBLE,68.0,76.0,74.0,78.0,70.0,14,10,10
+STU014,Aditya Tiwari,XII-B,Male,aditya.tiwari@pratibhaniketan.edu.in,349.0,500,69.8,0,0,PASS,B,200,163,81.5,ELIGIBLE,76.0,72.0,71.0,66.0,64.0,15,11,11
+STU020,Harshvardhan Joshi,XII-B,Male,harsh.joshi@pratibhaniketan.edu.in,290.0,500,58.0,0,0,PASS,C,200,147,73.5,LOW_ATTENDANCE,52.0,63.0,63.0,58.0,54.0,16,12,12
+STU012,Siddharth Gupta,XII-B,Male,siddharth.gupta@pratibhaniketan.edu.in,280.0,500,56.0,0,0,PASS,C,200,142,71.0,LOW_ATTENDANCE,53.0,61.0,62.0,55.0,49.0,17,13,13
+STU005,Kabir Mehta,XII-A,Male,kabir.mehta@pratibhaniketan.edu.in,258.0,500,51.6,1,0,FAIL,F,200,157,78.5,ELIGIBLE,58.0,68.0,70.0,62.0,0.0,18,14,
+STU008,Vikramaditya Rao,XII-A,Male,vikram.rao@pratibhaniketan.edu.in,233.0,500,46.6,0,1,FAIL,F,200,128,64.0,LOW_ATTENDANCE,36.0,52.0,55.0,48.0,42.0,19,15,
+STU016,Karanjit Singh,XII-B,Male,karanjit.singh@pratibhaniketan.edu.in,215.0,500,43.0,0,1,FAIL,F,200,119,59.5,LOW_ATTENDANCE,41.0,46.0,48.0,42.0,38.0,20,16,

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Performance &amp; Attendance Dashboard | Power BI Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Power BI Top Application Ribbon -->
+  <header class="pbi-topbar">
+    <div class="pbi-brand">
+      <div class="pbi-logo" aria-hidden="true">BI</div>
+      <div class="pbi-title-group">
+        <h1>Student Performance &amp; Attendance Dashboard</h1>
+        <div class="pbi-subtitle" id="headerSubtitle">Pratibha Niketan Academic Analytics &bull; Python + Oracle PL/SQL + Power BI</div>
+      </div>
+    </div>
+    <div class="pbi-actions">
+      <button class="btn btn-dark" id="btnResetFilters" type="button">Reset Filters</button>
+      <button class="btn btn-amber" id="btnExportCsv" type="button">Export Filtered CSV</button>
+    </div>
+  </header>
+
+  <!-- Report Page Navigation Tabs -->
+  <nav class="pbi-tabs-bar" aria-label="Dashboard Pages">
+    <div class="pbi-tabs">
+      <button class="tab-btn active" data-tab="overview" type="button">Executive Overview</button>
+      <button class="tab-btn" data-tab="matrix" type="button">Student Marks Matrix</button>
+      <button class="tab-btn" data-tab="quality" type="button">Data Quality &amp; PL/SQL Audit</button>
+    </div>
+    <div class="live-sync-pill">
+      <span class="live-dot"></span>
+      <span id="datasetMetaText">20 Students &bull; 5 Subjects &bull; 12 Anomalies Cleaned</span>
+    </div>
+  </nav>
+
+  <main class="pbi-container">
+    <!-- Global Power BI Slicer Bar -->
+    <section class="slicer-panel" aria-label="Dashboard Filters">
+      <div class="slicer-grid">
+        <div class="slicer-field">
+          <label for="filterSearch">Search Student / ID</label>
+          <input id="filterSearch" type="text" placeholder="e.g. Aarav or STU005..." />
+        </div>
+        <div class="slicer-field">
+          <label for="filterStudent">Student Slicer</label>
+          <select id="filterStudent">
+            <option value="ALL">All Students (20)</option>
+          </select>
+        </div>
+        <div class="slicer-field">
+          <label for="filterSubject">Subject Slicer</label>
+          <select id="filterSubject">
+            <option value="ALL">All Subjects (Overall)</option>
+          </select>
+        </div>
+        <div class="slicer-field">
+          <label for="filterSection">Section</label>
+          <select id="filterSection">
+            <option value="ALL">All Sections</option>
+            <option value="XII-A">Section XII-A</option>
+            <option value="XII-B">Section XII-B</option>
+          </select>
+        </div>
+        <div class="slicer-field">
+          <label for="filterAttendance">Attendance Threshold</label>
+          <select id="filterAttendance">
+            <option value="ALL">All Attendance Levels</option>
+            <option value="ELIGIBLE">Eligible (&ge; 75%)</option>
+            <option value="LOW_ATTENDANCE">Below Threshold (&lt; 75%)</option>
+          </select>
+        </div>
+        <div class="slicer-field">
+          <label for="filterResult">Result / Grade</label>
+          <select id="filterResult">
+            <option value="ALL">All Results &amp; Grades</option>
+            <option value="PASS">PASS Only</option>
+            <option value="FAIL">FAIL / Absent Only</option>
+            <option value="GRADE:A+">Grade A+</option>
+            <option value="GRADE:A">Grade A</option>
+            <option value="GRADE:B+">Grade B+</option>
+            <option value="GRADE:B">Grade B</option>
+            <option value="GRADE:C">Grade C</option>
+            <option value="GRADE:D">Grade D</option>
+            <option value="GRADE:F">Grade F</option>
+          </select>
+        </div>
+      </div>
+      <div class="active-filters-row">
+        <div class="filter-chips" id="activeFilterChips">
+          <span>Active Slicers: None (Showing full cohort)</span>
+        </div>
+        <span id="filteredCountLabel">Showing 20 of 20 students</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <!-- 4 Executive KPI Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Students</span>
+            <span class="kpi-badge" id="kpiTotalBadge">Cohort</span>
+          </div>
+          <div class="kpi-value" id="kpiTotalStudents">20</div>
+          <div class="kpi-sub" id="kpiTotalSub">17 Passed &bull; 3 Failed/Absent</div>
+        </article>
+
+        <article class="kpi-card kpi-amber">
+          <div class="kpi-header">
+            <span class="kpi-label" id="kpiAvgMarksLabel">Average Marks</span>
+            <span class="kpi-badge" id="kpiMarksBadge">Out of 100</span>
+          </div>
+          <div class="kpi-value" id="kpiAvgMarks">74.65%</div>
+          <div class="kpi-sub" id="kpiAvgMarksSub">Range: 43.0% &ndash; 93.0%</div>
+        </article>
+
+        <article class="kpi-card kpi-green">
+          <div class="kpi-header">
+            <span class="kpi-label">Pass Rate</span>
+            <span class="kpi-badge good" id="kpiPassBadge">&ge; 40% Rule</span>
+          </div>
+          <div class="kpi-value" id="kpiPassRate">85.0%</div>
+          <div class="kpi-sub" id="kpiPassSub">Includes 1 Absent (AB) Case</div>
+        </article>
+
+        <article class="kpi-card kpi-teal">
+          <div class="kpi-header">
+            <span class="kpi-label">Average Attendance</span>
+            <span class="kpi-badge warn" id="kpiAttBadge">6 Below 75%</span>
+          </div>
+          <div class="kpi-value" id="kpiAvgAttendance">82.12%</div>
+          <div class="kpi-sub" id="kpiAvgAttSub">75% Eligibility Threshold</div>
+        </article>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <!-- Subject Performance Bar Chart -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Subject-Wise Performance</h2>
+              <p class="card-hint">Click any subject bar to cross-filter dashboard</p>
+            </div>
+            <span class="card-tag" id="subjectChartTag">5 Subjects</span>
+          </div>
+          <div class="chart-wrap" id="subjectChartWrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#118dff;"></span>Avg Marks (Present)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#00b294;"></span>Subject Pass %</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f2c811;"></span>Selected Subject</span>
+          </div>
+        </article>
+
+        <!-- Attendance vs Marks Scatter Plot -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Attendance vs. Marks Analysis</h2>
+              <p class="card-hint" id="scatterHint">Correlation r = 0.841 &bull; Click dot to inspect student</p>
+            </div>
+            <span class="card-tag">75% Att. / 40% Pass Lines</span>
+          </div>
+          <div class="chart-wrap" id="scatterChartWrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#118dff;"></span>Pass &amp; Eligible</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ca5010;"></span>Pass &amp; Low Att (&lt;75%)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#d13438;"></span>Fail / Absent</span>
+          </div>
+        </article>
+
+        <!-- Grade Distribution Chart -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Grade Distribution</h2>
+              <p class="card-hint">Click a grade bar to filter</p>
+            </div>
+            <span class="card-tag" id="gradeChartTag">PL/SQL Scale</span>
+          </div>
+          <div class="chart-wrap" id="gradeChartWrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#107c10;"></span>Distinction (A+/A)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#118dff;"></span>Pass (B+ to D)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#d13438;"></span>Fail / AB</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Toppers & Low Attendance Lists -->
+      <div class="lists-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Topper List (Tied Ranks Handled)</h2>
+              <p class="card-hint" id="topperHint">Dense rank among passed students &bull; Ties flagged explicitly</p>
+            </div>
+            <span class="card-tag">DENSE_RANK()</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="no-sort">Rank</th>
+                  <th class="no-sort">Student</th>
+                  <th class="no-sort">Sec</th>
+                  <th class="num no-sort">Score</th>
+                  <th class="num no-sort">Att %</th>
+                  <th class="no-sort">Grade</th>
+                </tr>
+              </thead>
+              <tbody id="topperTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Low Attendance Alert (&lt; 75%)</h2>
+              <p class="card-hint">Students below mandatory 75% attendance eligibility bar</p>
+            </div>
+            <span class="card-tag" id="lowAttTag">6 Flagged</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="no-sort">Student</th>
+                  <th class="no-sort">Sec</th>
+                  <th class="no-sort">Attendance</th>
+                  <th class="num no-sort">Shortfall</th>
+                  <th class="num no-sort">Marks %</th>
+                  <th class="no-sort">Status</th>
+                </tr>
+              </thead>
+              <tbody id="lowAttTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: FULL STUDENT MARKS MATRIX -->
+    <section class="tab-panel" id="tab-matrix">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Student Performance &amp; Subject-Wise Marks Matrix</h2>
+            <p class="card-hint">Click any column header to sort &bull; Click any student row to inspect full report card</p>
+          </div>
+          <span class="card-tag" id="matrixCountTag">20 Records</span>
+        </div>
+        <div class="table-scroll">
+          <table id="matrixTable">
+            <thead>
+              <tr>
+                <th data-sort="dense_class_rank">Rank</th>
+                <th data-sort="student_id">ID</th>
+                <th data-sort="full_name">Student Name</th>
+                <th data-sort="section">Sec</th>
+                <th class="num" data-sort="SUB101">Math</th>
+                <th class="num" data-sort="SUB102">CS</th>
+                <th class="num" data-sort="SUB103">Physics</th>
+                <th class="num" data-sort="SUB104">Chem</th>
+                <th class="num" data-sort="SUB105">English</th>
+                <th class="num" data-sort="total_marks">Total</th>
+                <th class="num" data-sort="average_marks">Avg %</th>
+                <th class="num" data-sort="attendance_pct">Att %</th>
+                <th data-sort="overall_grade">Grade</th>
+                <th data-sort="result_status">Result</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: DATA QUALITY & ORACLE PL/SQL AUDIT -->
+    <section class="tab-panel" id="tab-quality">
+      <div class="lists-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Pandas Data Cleaning Audit Log</h2>
+              <p class="card-hint">Anomalies automatically detected &amp; remediated by python/clean_and_merge.py</p>
+            </div>
+            <span class="card-tag" id="qualityIssueTag">12 Remediated</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="no-sort">Dataset</th>
+                  <th class="no-sort">Record</th>
+                  <th class="no-sort">Issue</th>
+                  <th class="no-sort">Raw</th>
+                  <th class="no-sort">Cleaned</th>
+                </tr>
+              </thead>
+              <tbody id="qualityTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Oracle PL/SQL Grade &amp; Edge-Case Rules</h2>
+              <p class="card-hint">Executed by sp_assign_grades_and_ranks in Oracle 19c/21c+</p>
+            </div>
+            <span class="card-tag">Oracle PL/SQL</span>
+          </div>
+          <div style="font-size:13px; display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#faf9f8; border:1px solid #e1dfdd; border-radius:6px; padding:12px;">
+              <strong>1. Automated Grading Scale (fn_get_letter_grade)</strong>
+              <p style="color:#605e5c; margin-top:4px;">
+                A+ (&ge;90), A (80&ndash;89), B+ (70&ndash;79), B (60&ndash;69), C (50&ndash;59), D (40&ndash;49), F (&lt;40), AB (Exam Absent).
+              </p>
+            </div>
+            <div style="background:#faf9f8; border:1px solid #e1dfdd; border-radius:6px; padding:12px;">
+              <strong>2. Absent Marks Edge Case (is_absent = 'Y')</strong>
+              <p style="color:#605e5c; margin-top:4px;">
+                <code>STU005</code> (Kabir Mehta) was absent in Physics. Stored as <code>NULL</code> in <code>student_marks.marks_obtained</code>, evaluated as <code>0</code> via <code>NVL()</code> for totals, assigned <code>subject_grade = 'AB'</code>, and flagged overall <code>FAIL (F)</code>.
+              </p>
+            </div>
+            <div style="background:#faf9f8; border:1px solid #e1dfdd; border-radius:6px; padding:12px;">
+              <strong>3. Tied Student Ranks (RANK vs DENSE_RANK)</strong>
+              <p style="color:#605e5c; margin-top:4px;">
+                Three top score tiers are tied: Rank #1 (465/500: Aarav &amp; Diya), Rank #2 (450/500: Priya &amp; Tanvi), and Rank #3 (440/500: Ananya &amp; Ishita). Both competition rank and dense rank are computed cleanly.
+              </p>
+            </div>
+            <div style="background:#faf9f8; border:1px solid #e1dfdd; border-radius:6px; padding:12px;">
+              <strong>4. Attendance Eligibility (&lt; 75% Threshold)</strong>
+              <p style="color:#605e5c; margin-top:4px;">
+                6 students fall below 75%, including <code>STU010</code> (Arjun Malhotra: 84.0% marks, 69.5% attendance) and <code>STU003</code> (Rohan Verma: 78.0% marks, 72.0% attendance).
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Student Report Card Modal -->
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalStudentName">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalStudentName" style="font-size:18px; font-weight:700;">Student Name</h2>
+          <p id="modalStudentMeta" style="font-size:12.5px; color:#605e5c; margin-top:2px;"></p>
+        </div>
+        <button class="close-btn" id="btnCloseModal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="no-sort">Code</th>
+              <th class="no-sort">Subject</th>
+              <th class="num no-sort">Marks</th>
+              <th class="no-sort">Grade</th>
+              <th class="no-sort">Status</th>
+            </tr>
+          </thead>
+          <tbody id="modalMarksBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip -->
+  <div class="pbi-tooltip" id="pbiTooltip" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

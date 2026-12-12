@@ -1,0 +1,6 @@
+subject_code,subject_name,total_enrolled,absent_count,pass_count,fail_count,avg_marks_present_only,avg_marks_incl_absent,min_marks,max_marks,pass_percentage
+SUB101,Mathematics,20,0,20,0,75.45,75.45,42.0,95.0,100.0
+SUB102,Computer Science,20,0,20,0,78.65,78.65,46.0,96.0,100.0
+SUB103,Physics,20,1,18,1,73.05,69.4,38.0,93.0,90.0
+SUB104,Chemistry,20,0,19,1,71.85,71.85,36.0,91.0,95.0
+SUB105,English,20,0,20,0,77.9,77.9,48.0,94.0,100.0

@@ -1,0 +1,70 @@
+// ============================================================================
+// Power BI DAX Measures - Student Performance & Attendance Dashboard
+// Compatible with Power BI Desktop (Import from data/processed/*.csv or Oracle)
+// ============================================================================
+
+Total Students = 
+DISTINCTCOUNT(student_performance_merged[student_id])
+
+Average Marks (%) = 
+ROUND(AVERAGE(student_performance_merged[average_marks]), 2)
+
+Average Attendance (%) = 
+ROUND(AVERAGE(student_performance_merged[attendance_pct]), 2)
+
+Passed Students = 
+CALCULATE(
+    DISTINCTCOUNT(student_performance_merged[student_id]),
+    student_performance_merged[result_status] = "PASS"
+)
+
+Pass Rate (%) = 
+DIVIDE([Passed Students], [Total Students], 0)
+
+Low Attendance Students (<75%) = 
+CALCULATE(
+    DISTINCTCOUNT(student_performance_merged[student_id]),
+    student_performance_merged[attendance_pct] < 75
+)
+
+Absent Subject Instances = 
+CALCULATE(
+    COUNTROWS(cleaned_marks),
+    cleaned_marks[is_absent_flag] = "Y"
+)
+
+Subject Average Marks (Present) = 
+CALCULATE(
+    AVERAGE(cleaned_marks[marks_obtained]),
+    cleaned_marks[is_absent_flag] = "N"
+)
+
+Subject Pass Rate (%) = 
+DIVIDE(
+    CALCULATE(COUNTROWS(cleaned_marks), cleaned_marks[subject_status] = "PASS"),
+    COUNTROWS(cleaned_marks),
+    0
+)
+
+Topper Dense Rank = 
+IF(
+    SELECTEDVALUE(student_performance_merged[result_status]) = "PASS",
+    RANKX(
+        FILTER(ALL(student_performance_merged), student_performance_merged[result_status] = "PASS"),
+        [Total Score Selected],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+Total Score Selected = 
+SUM(student_performance_merged[total_marks])
+
+Attendance Conditional Color = 
+IF(
+    [Average Attendance (%)] < 75,
+    "#D13438",
+    IF([Average Attendance (%)] >= 90, "#107C10", "#0078D4")
+)
