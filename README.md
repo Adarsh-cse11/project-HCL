@@ -110,3 +110,4 @@ Execute in Oracle SQL*Plus or SQL Developer in order:
 - **Toppers (Rank #1 TIED):** `STU001` Aarav Sharma & `STU007` Diya Patel (`465/500`, `93.00%`, Grade `A+`)
 - **Highest-Scoring Subject:** Computer Science (`78.65%` present avg, `100.0%` pass rate)
 - **Most Challenging Subject:** Physics (`69.40%` incl. absent, `90.0%` pass rate) & Chemistry (`71.85%` present avg, `95.0%` pass rate)
+# student-performance-dashboard
