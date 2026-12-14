@@ -1,3 +1,4 @@
+ HEAD
 # Student Performance & Attendance Dashboard
 
 An end-to-end academic analytics solution built with **Python (Pandas)**, **Oracle SQL / PL/SQL**, and an interactive **Power BI-style Dashboard** (plus Power BI Desktop DAX & Power Query artifacts).
@@ -111,3 +112,5 @@ Execute in Oracle SQL*Plus or SQL Developer in order:
 - **Highest-Scoring Subject:** Computer Science (`78.65%` present avg, `100.0%` pass rate)
 - **Most Challenging Subject:** Physics (`69.40%` incl. absent, `90.0%` pass rate) & Chemistry (`71.85%` present avg, `95.0%` pass rate)
 # student-performance-dashboard
+# project-HCL
+ origin/main
